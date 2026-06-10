@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ronit Kolhe — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --bg-2: #f6f5f2;
+    --bg-3: #f0eeea;
+    --text: #1a1917;
+    --text-2: #5a5855;
+    --text-3: #9a9793;
+    --border: rgba(26,25,23,0.12);
+    --border-2: rgba(26,25,23,0.22);
+    --purple-bg: #EEEDFE;
+    --purple-mid: #AFA9EC;
+    --purple-dark: #3C3489;
+    --purple-sat: #534AB7;
+    --teal-bg: #E1F5EE;
+    --teal-dark: #085041;
+    --amber-bg: #FAEEDA;
+    --amber-dark: #633806;
+    --amber-sat: #854F0B;
+    --coral-bg: #FAECE7;
+    --coral-dark: #993C1D;
+    --blue-bg: #E6F1FB;
+    --blue-dark: #185FA5;
+    --green-bg: #E1F5EE;
+    --green-dark: #0F6E56;
+    --gray-bg: #F1EFE8;
+    --gray-dark: #444441;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --sans: 'Inter', system-ui, sans-serif;
+    --serif: 'Lora', Georgia, serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1917;
+      --bg-2: #242220;
+      --bg-3: #2e2c29;
+      --text: #f0eeea;
+      --text-2: #b0ada8;
+      --text-3: #706d68;
+      --border: rgba(240,238,234,0.10);
+      --border-2: rgba(240,238,234,0.20);
+      --purple-bg: #26215C;
+      --purple-mid: #534AB7;
+      --purple-dark: #CECBF6;
+      --purple-sat: #AFA9EC;
+      --teal-bg: #04342C;
+      --teal-dark: #9FE1CB;
+      --amber-bg: #412402;
+      --amber-dark: #FAC775;
+      --amber-sat: #EF9F27;
+      --coral-bg: #4A1B0C;
+      --coral-dark: #F5C4B3;
+      --blue-bg: #042C53;
+      --blue-dark: #B5D4F4;
+      --green-bg: #04342C;
+      --green-dark: #9FE1CB;
+      --gray-bg: #2C2C2A;
+      --gray-dark: #D3D1C7;
+    }
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  /* HERO */
+  .hero { margin-bottom: 2.5rem; }
+  .hero-top { display: flex; align-items: center; gap: 18px; margin-bottom: 1rem; }
+  .avatar {
+    width: 58px; height: 58px; border-radius: 50%;
+    background: var(--purple-bg); display: flex; align-items: center;
+    justify-content: center; font-size: 18px; font-weight: 500;
+    color: var(--purple-dark); flex-shrink: 0;
+    border: 2px solid var(--purple-mid);
+  }
+  .hero-name { font-size: 24px; font-weight: 500; color: var(--text); letter-spacing: -0.3px; }
+  .hero-sub { font-size: 14px; color: var(--text-2); margin-top: 3px; }
+
+  .pills { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .pill {
+    font-size: 12px; padding: 4px 11px; border-radius: 20px; font-weight: 500;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .pill i { font-size: 13px; }
+  .pill-p { background: var(--purple-bg); color: var(--purple-dark); }
+  .pill-t { background: var(--teal-bg); color: var(--teal-dark); }
+  .pill-a { background: var(--amber-bg); color: var(--amber-dark); }
+
+  .quote {
+    font-family: var(--serif); font-size: 15px;
+    color: var(--text-2); border-left: 2.5px solid var(--purple-mid);
+    padding-left: 16px; line-height: 1.65; font-style: italic;
+  }
+  .quote-attr {
+    font-family: var(--sans); font-style: normal; font-size: 12px;
+    color: var(--text-3); display: block; margin-top: 6px;
+  }
+
+  /* STATS */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 2.5rem; }
+  .sc {
+    background: var(--bg-2); border-radius: var(--radius-md);
+    padding: 12px 14px; border: 0.5px solid var(--border);
+  }
+  .sc-n { font-size: 22px; font-weight: 500; color: var(--text); }
+  .sc-l { font-size: 11px; color: var(--text-3); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+  /* SECTION LABEL */
+  .slabel {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em;
+    color: var(--text-3); font-weight: 500; margin-bottom: 12px;
+  }
+
+  /* SKILL FILTER */
+  .skill-section { margin-bottom: 2.5rem; }
+  .ftabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .ftab {
+    font-size: 12px; padding: 5px 13px; border-radius: 20px;
+    border: 0.5px solid var(--border-2); background: transparent;
+    color: var(--text-2); cursor: pointer; font-family: var(--sans);
+    transition: all 0.15s; font-weight: 400;
+  }
+  .ftab.on { background: var(--purple-bg); color: var(--purple-dark); border-color: var(--purple-mid); font-weight: 500; }
+  .ftab:hover:not(.on) { background: var(--bg-2); color: var(--text); border-color: var(--border-2); }
+
+  .sgrid { display: flex; flex-wrap: wrap; gap: 7px; min-height: 50px; }
+  .sb {
+    font-size: 12px; font-weight: 500; padding: 5px 11px;
+    border-radius: var(--radius-md); border: 0.5px solid var(--border);
+    display: inline-flex; align-items: center; gap: 5px;
+    transition: opacity 0.15s, transform 0.15s;
+  }
+  .sb i { font-size: 13px; }
+  .sb.gone { display: none; }
+  .sb.cl { background: var(--purple-bg); color: var(--purple-sat); }
+  .sb.ca { background: var(--green-bg); color: var(--green-dark); }
+  .sb.cw { background: var(--blue-bg); color: var(--blue-dark); }
+  .sb.cf { background: var(--amber-bg); color: var(--amber-sat); }
+  .sb.cd { background: var(--gray-bg); color: var(--gray-dark); }
+  .sb.ce { background: var(--coral-bg); color: var(--coral-dark); }
+
+  /* PROJECTS */
+  .projects-section { margin-bottom: 2.5rem; }
+  .pgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pc {
+    background: var(--bg); border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg); padding: 1rem 1.1rem;
+    cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s;
+    position: relative;
+  }
+  .pc:hover { border-color: var(--border-2); }
+  .pc.open { border-color: var(--purple-mid); }
+  .pico {
+    width: 32px; height: 32px; border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 10px; font-size: 16px;
+  }
+  .pt { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+  .ps { font-size: 12px; color: var(--text-2); line-height: 1.4; }
+  .ptags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 8px; }
+  .ptag {
+    font-size: 11px; padding: 2px 7px; border-radius: 4px;
+    background: var(--bg-2); color: var(--text-3);
+    border: 0.5px solid var(--border);
+  }
+  .pstar { font-size: 11px; color: var(--text-3); margin-top: 7px; display: flex; align-items: center; gap: 3px; }
+  .pstar i { font-size: 12px; color: var(--amber-sat); }
+  .chevron { position: absolute; top: 14px; right: 14px; font-size: 14px; color: var(--text-3); transition: transform 0.2s; }
+  .pc.open .chevron { transform: rotate(180deg); }
+
+  .pexp { max-height: 0; overflow: hidden; transition: max-height 0.25s ease; }
+  .pexp.show { max-height: 200px; }
+  .pexp-in {
+    margin-top: 10px; padding-top: 10px;
+    border-top: 0.5px solid var(--border);
+    font-size: 13px; color: var(--text-2); line-height: 1.65;
+  }
+  .plink {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; color: var(--purple-sat); margin-top: 8px;
+    text-decoration: none; font-weight: 500;
+  }
+  .plink:hover { text-decoration: underline; }
+  .plink i { font-size: 13px; }
+
+  /* DEEPFAKE NOTE */
+  .extra-repo {
+    background: var(--bg-2); border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg); padding: 1rem 1.1rem;
+    margin-bottom: 2.5rem;
+  }
+  .extra-header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .extra-ico { width: 28px; height: 28px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .extra-title { font-size: 14px; font-weight: 500; color: var(--text); }
+  .extra-sub { font-size: 12px; color: var(--text-2); line-height: 1.5; }
+
+  /* EXPLORE */
+  .explore-bar {
+    background: var(--purple-bg); border-radius: var(--radius-lg);
+    padding: 14px 16px; margin-bottom: 2.5rem;
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .edot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--purple-sat);
+    flex-shrink: 0; margin-top: 5px;
+    animation: blink 2s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .etext { font-size: 13px; color: var(--purple-dark); line-height: 1.6; }
+  .etext strong { font-weight: 500; }
+
+  /* CONNECT */
+  .connect-section { margin-bottom: 1rem; }
+  .cbtns { display: flex; gap: 9px; flex-wrap: wrap; }
+  .cbtn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 16px; border-radius: var(--radius-md);
+    border: 0.5px solid var(--border-2); background: transparent;
+    color: var(--text); font-size: 13px; text-decoration: none;
+    font-family: var(--sans); transition: background 0.12s, border-color 0.12s;
+  }
+  .cbtn:hover { background: var(--bg-2); border-color: var(--border-2); }
+  .cbtn i { font-size: 16px; }
+
+  /* FOOTER */
+  footer {
+    margin-top: 4rem; padding-top: 1.5rem;
+    border-top: 0.5px solid var(--border);
+    font-size: 12px; color: var(--text-3);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 8px;
+  }
+  footer a { color: var(--text-3); text-decoration: none; }
+  footer a:hover { color: var(--text-2); }
+
+  /* RESPONSIVE */
+  @media (max-width: 520px) {
+    .pgrid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .page { padding: 2rem 1.1rem 4rem; }
+    .hero-name { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="hero">
+    <div class="hero-top">
+      <div class="avatar">RK</div>
+      <div>
+        <div class="hero-name">Ronit Kolhe</div>
+        <div class="hero-sub">B.E. Electronics & Telecommunication · Final Year · Pune</div>
+      </div>
+    </div>
+    <div class="pills">
+      <span class="pill pill-p"><i class="ti ti-brain" aria-hidden="true"></i> AI & LLMs</span>
+      <span class="pill pill-t"><i class="ti ti-trending-up" aria-hidden="true"></i> Quant Finance</span>
+      <span class="pill pill-a"><i class="ti ti-shield-lock" aria-hidden="true"></i> Security & Biometrics</span>
+    </div>
+    <div class="quote">
+      "Not building for luxury. Building for use."
+      <span class="quote-attr">— me, when motivation fades but curiosity doesn't</span>
+    </div>
+  </header>
+
+  <section aria-label="Stats" class="stats">
+    <div class="sc"><div class="sc-n">13</div><div class="sc-l">Repos</div></div>
+    <div class="sc"><div class="sc-n">5</div><div class="sc-l">GitHub stars</div></div>
+    <div class="sc"><div class="sc-n">4</div><div class="sc-l">Featured</div></div>
+    <div class="sc"><div class="sc-n">100%</div><div class="sc-l">Python repos</div></div>
+  </section>
+
+  <section class="skill-section" aria-label="Skills">
+    <div class="slabel">Skills</div>
+    <div class="ftabs" id="ftabs" role="tablist" aria-label="Filter skills by category">
+      <button class="ftab on" data-c="all" role="tab" aria-selected="true">All</button>
+      <button class="ftab" data-c="cl" role="tab" aria-selected="false">Languages</button>
+      <button class="ftab" data-c="ca" role="tab" aria-selected="false">AI & ML</button>
+      <button class="ftab" data-c="cw" role="tab" aria-selected="false">Web & Viz</button>
+      <button class="ftab" data-c="cf" role="tab" aria-selected="false">Finance & Data</button>
+      <button class="ftab" data-c="cd" role="tab" aria-selected="false">Dev Tools</button>
+      <button class="ftab" data-c="ce" role="tab" aria-selected="false">Exploring</button>
+    </div>
+    <div class="sgrid" id="sg" role="list" aria-live="polite"></div>
+  </section>
+
+  <section class="projects-section" aria-label="Projects">
+    <div class="slabel">Projects · click to expand</div>
+    <div class="pgrid" id="pg"></div>
+  </section>
+
+  <section aria-label="Also on GitHub" style="margin-bottom:2.5rem;">
+    <div class="slabel">Also on GitHub</div>
+    <div class="extra-repo">
+      <div class="extra-header">
+        <div class="extra-ico" style="background:var(--gray-bg);color:var(--gray-dark)">
+          <i class="ti ti-scan" aria-hidden="true"></i>
+        </div>
+        <div>
+          <div class="extra-title">Deepfake-Detection</div>
+        </div>
+      </div>
+      <div class="extra-sub">A local deep learning project to detect deepfake videos. Built with Python &amp; Jupyter Notebook — exploring computer vision and media integrity.</div>
+      <a class="plink" href="https://github.com/Ronit-Kolhe/Deepfake-Detection" style="margin-top:8px;display:inline-flex;">
+        <i class="ti ti-brand-github" aria-hidden="true"></i> View on GitHub
+      </a>
+    </div>
+  </section>
+
+  <div class="explore-bar" role="status">
+    <div class="edot" aria-hidden="true"></div>
+    <div class="etext">
+      <strong>Currently diving into:</strong> Agentic AI systems, open-source LLMs via Ollama, quantitative finance models, and backend API design.
+    </div>
+  </div>
+
+  <section class="connect-section" aria-label="Contact">
+    <div class="slabel">Let's connect</div>
+    <div class="cbtns">
+      <a class="cbtn" href="https://www.linkedin.com/in/ronit-kolhe-29806a245/" target="_blank" rel="noopener">
+        <i class="ti ti-brand-linkedin" aria-hidden="true"></i> LinkedIn
+      </a>
+      <a class="cbtn" href="mailto:ronit.logicflow@outlook.com">
+        <i class="ti ti-mail" aria-hidden="true"></i> ronit.logicflow@outlook.com
+      </a>
+      <a class="cbtn" href="https://github.com/Ronit-Kolhe" target="_blank" rel="noopener">
+        <i class="ti ti-brand-github" aria-hidden="true"></i> GitHub
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span>Ronit Kolhe · 2026</span>
+    <a href="https://github.com/Ronit-Kolhe" target="_blank" rel="noopener">github.com/Ronit-Kolhe</a>
+  </footer>
+
+</main>
+
+<script>
+const skills = [
+  { n:"HTML/CSS",            c:"cl", i:"ti-code" },
+  { n:"JavaScript",          c:"cl", i:"ti-brand-javascript" },
+  { n:"Python",              c:"cl", i:"ti-brand-python" },
+  { n:"C / C++",             c:"cl", i:"ti-terminal" },
+  { n:"Java",                c:"cl", i:"ti-coffee" },
+  { n:"React",               c:"cl", i:"ti-brand-react" },
+  { n:"NodeJS",              c:"cl", i:"ti-brand-nodejs" },
+  { n:"MySQL",               c:"cl", i:"ti-database" },
+  { n:"PyTorch",             c:"ca", i:"ti-flame" },
+  { n:"Scikit-learn",        c:"ca", i:"ti-math-function" },
+  { n:"LLaMA via Ollama",    c:"ca", i:"ti-brain" },
+  { n:"Pandas",              c:"ca", i:"ti-table" },
+  { n:"NumPy",               c:"ca", i:"ti-sum" },
+  { n:"Matplotlib",          c:"ca", i:"ti-chart-line" },
+  { n:"resemblyzer",         c:"ca", i:"ti-wave-sine" },
+  { n:"Streamlit",           c:"cw", i:"ti-layout-dashboard" },
+  { n:"Flask",               c:"cw", i:"ti-server" },
+  { n:"Plotly",              c:"cw", i:"ti-chart-bar" },
+  { n:"Seaborn",             c:"cw", i:"ti-chart-dots" },
+  { n:"Chart.js",            c:"cw", i:"ti-chart-pie" },
+  { n:"yFinance",            c:"cf", i:"ti-trending-up" },
+  { n:"pandas-datareader",   c:"cf", i:"ti-report-analytics" },
+  { n:"Excel",               c:"cf", i:"ti-file-spreadsheet" },
+  { n:"Google Sheets",       c:"cf", i:"ti-brand-google" },
+  { n:"SQLite",              c:"cf", i:"ti-database" },
+  { n:"Git",                 c:"cd", i:"ti-brand-git" },
+  { n:"GitHub",              c:"cd", i:"ti-brand-github" },
+  { n:"VS Code",             c:"cd", i:"ti-brand-vscode" },
+  { n:"PyQt5",               c:"cd", i:"ti-layout" },
+  { n:"Agentic AI",          c:"ce", i:"ti-robot" },
+  { n:"Open Source LLMs",    c:"ce", i:"ti-cpu" },
+  { n:"Quant Finance",       c:"ce", i:"ti-wave-sine" },
+  { n:"Backend APIs",        c:"ce", i:"ti-api" },
+];
+
+const sg = document.getElementById("sg");
+skills.forEach(s => {
+  const d = document.createElement("div");
+  d.className = "sb " + s.c;
+  d.dataset.c = s.c;
+  d.setAttribute("role", "listitem");
+  d.innerHTML = `<i class="ti ${s.i}" aria-hidden="true"></i>${s.n}`;
+  sg.appendChild(d);
+});
+
+document.getElementById("ftabs").addEventListener("click", e => {
+  const b = e.target.closest(".ftab");
+  if (!b) return;
+  document.querySelectorAll(".ftab").forEach(t => {
+    t.classList.remove("on");
+    t.setAttribute("aria-selected", "false");
+  });
+  b.classList.add("on");
+  b.setAttribute("aria-selected", "true");
+  const c = b.dataset.c;
+  document.querySelectorAll(".sb").forEach(s => {
+    s.classList.toggle("gone", c !== "all" && s.dataset.c !== c);
+  });
+});
+
+const projects = [
+  {
+    ico: "ti-chart-candlestick", ibg: "var(--amber-bg)", icl: "var(--amber-sat)",
+    title: "finbot",
+    sub: "Local AI stock analyst chatbot",
+    tags: ["LLaMA", "yFinance", "Streamlit", "Plotly", "Ollama"],
+    stars: 2,
+    desc: "Privacy-first stock market chatbot. Chat in natural language to get real-time prices, historical charts, candlestick visualisations, financial statements, and AI-powered explanations — all running locally, no cloud required.",
+    url: "https://github.com/Ronit-Kolhe/finbot"
+  },
+  {
+    ico: "ti-flag-3", ibg: "var(--coral-bg)", icl: "var(--coral-dark)",
+    title: "F1-Prediction",
+    sub: "ML race winner predictor",
+    tags: ["Scikit-learn", "Pandas", "Seaborn", "Random Forest"],
+    stars: 2,
+    desc: "Uses a Random Forest Classifier to predict F1 race winners from driver skill, team strength, qualifying position, and weather. Generates 9 visualisation charts including feature importance, confusion matrix, and a multi-scenario prediction dashboard.",
+    url: "https://github.com/Ronit-Kolhe/F1-Prediction"
+  },
+  {
+    ico: "ti-microphone", ibg: "var(--purple-bg)", icl: "var(--purple-dark)",
+    title: "Voice-Sec",
+    sub: "Voice-authenticated encrypted vault",
+    tags: ["resemblyzer", "AES-256", "PyQt5", "librosa"],
+    stars: 1,
+    desc: "Desktop app that encrypts entire folders using AES-256, protected by a trained voiceprint model. Authenticate with your voice to unlock the vault — no passwords, no cloud. Built with PyQt5.",
+    url: "https://github.com/Ronit-Kolhe/Voice-Sec"
+  },
+  {
+    ico: "ti-receipt", ibg: "var(--green-bg)", icl: "var(--green-dark)",
+    title: "Fee",
+    sub: "Offline student fee manager",
+    tags: ["Tkinter", "SQLite", "PDF", "Python"],
+    stars: 0,
+    desc: "Offline-first desktop app for small educational institutions. Tracks student records, records fee payments, generates PDF receipts, and exports payment history to CSV. Includes data backup and WhatsApp receipt sharing.",
+    url: "https://github.com/Ronit-Kolhe/Fee"
+  },
+];
+
+const pg = document.getElementById("pg");
+projects.forEach((p, i) => {
+  const c = document.createElement("div");
+  c.className = "pc";
+  c.setAttribute("role", "button");
+  c.setAttribute("tabindex", "0");
+  c.setAttribute("aria-expanded", "false");
+  c.setAttribute("aria-label", `${p.title}: ${p.sub}. Click to expand.`);
+  const starsHtml = p.stars > 0
+    ? `<div class="pstar"><i class="ti ti-star-filled" aria-hidden="true"></i>${p.stars} star${p.stars > 1 ? "s" : ""}</div>`
+    : "";
+  c.innerHTML = `
+    <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+    <div class="pico" style="background:${p.ibg};color:${p.icl}"><i class="ti ${p.ico}" aria-hidden="true"></i></div>
+    <div class="pt">${p.title}</div>
+    <div class="ps">${p.sub}</div>
+    <div class="ptags">${p.tags.map(t => `<span class="ptag">${t}</span>`).join("")}</div>
+    ${starsHtml}
+    <div class="pexp" id="pe${i}">
+      <div class="pexp-in">
+        ${p.desc}
+        <br>
+        <a class="plink" href="${p.url}" target="_blank" rel="noopener">
+          <i class="ti ti-brand-github" aria-hidden="true"></i> View on GitHub
+        </a>
+      </div>
+    </div>
+  `;
+  const toggle = () => {
+    const ex = document.getElementById("pe" + i);
+    const was = ex.classList.contains("show");
+    document.querySelectorAll(".pexp").forEach(e => e.classList.remove("show"));
+    document.querySelectorAll(".pc").forEach(e => {
+      e.classList.remove("open");
+      e.setAttribute("aria-expanded", "false");
+    });
+    if (!was) {
+      ex.classList.add("show");
+      c.classList.add("open");
+      c.setAttribute("aria-expanded", "true");
+    }
+  };
+  c.addEventListener("click", toggle);
+  c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+  pg.appendChild(c);
+});
+</script>
+</body>
+</html>
